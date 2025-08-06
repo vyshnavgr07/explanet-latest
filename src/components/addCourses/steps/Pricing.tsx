@@ -1,41 +1,47 @@
-import React, { useState } from 'react';
-import StepNavigation from '../StepNavigation';
-import Input from '../../form/input/InputField';
-import Select from '../../form/Select';
+import React, { useState } from "react";
+import StepNavigation from "../../StepNavigation";
+import Input from "../../form/input/InputField";
+import Select from "../../form/Select";
 
-const Pricing = ({ onNext, onPrevious, currentStep, totalSteps, defaultValues = {} }) => {
+const Pricing = ({
+  onNext,
+  onPrevious,
+  currentStep,
+  totalSteps,
+  defaultValues = {},
+}) => {
   const [formData, setFormData] = useState({
-    courseType: defaultValues.courseType || '',
-    price: defaultValues.price || '',
-    discountValue: defaultValues.discountValue || '',
-    discountType: defaultValues.discountType || '',
+    courseType: defaultValues.courseType || "",
+    price: defaultValues.price || "",
+    discountValue: defaultValues.discountValue || "",
+    discountType: defaultValues.discountType || "",
   });
 
   const [errors, setErrors] = useState({});
 
   const options = [
-    { label: 'Paid', value: 'paid' },
-    { label: 'Free', value: 'free' },
+    { label: "Paid", value: "paid" },
+    { label: "Free", value: "free" },
   ];
 
   const discount = [
-    { label: 'Percentage', value: 'percentage' },
-    { label: 'Amount', value: 'amount' },
+    { label: "Percentage", value: "percentage" },
+    { label: "Amount", value: "amount" },
   ];
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const validate = () => {
     const newErrors = {};
-    if (!formData.courseType) newErrors.courseType = 'Course type is required';
-    if (formData.courseType === 'paid' && !formData.price) {
-      newErrors.price = 'Price is required for paid courses';
+    if (!formData.courseType) newErrors.courseType = "Course type is required";
+    if (formData.courseType === "paid" && !formData.price) {
+      newErrors.price = "Price is required for paid courses";
     }
     if (formData.discountValue && !formData.discountType) {
-      newErrors.discountType = 'Please select a discount type';
+      newErrors.discountType = "Please select a discount type";
     }
     return newErrors;
   };
@@ -45,7 +51,7 @@ const Pricing = ({ onNext, onPrevious, currentStep, totalSteps, defaultValues = 
     const validationErrors = validate();
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length === 0) {
-      console.log(formData,"form")
+      console.log(formData, "form");
       onNext(formData);
     }
   };
@@ -62,19 +68,19 @@ const Pricing = ({ onNext, onPrevious, currentStep, totalSteps, defaultValues = 
         error={errors.courseType}
         mandatory
       />
-   <div>
-          <Input
-           label="course Target"
-            type="text"
-            name="courseTarget"
-            placeholder="Who is this course for?"
-            value={formData.courseTarget}
-            onChange={handleChange}
-            error={!!errors.courseTarget}
-            hint={errors.courseTarget}
-          />
-        </div>
-      {formData.courseType === 'paid' && (
+      <div>
+        <Input
+          label="course Target"
+          type="text"
+          name="courseTarget"
+          placeholder="Who is this course for?"
+          value={formData.courseTarget}
+          onChange={handleChange}
+          error={!!errors.courseTarget}
+          hint={errors.courseTarget}
+        />
+      </div>
+      {formData.courseType === "paid" && (
         <Input
           label="Price"
           name="price"

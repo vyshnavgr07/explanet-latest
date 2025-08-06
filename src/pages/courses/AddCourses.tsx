@@ -7,7 +7,8 @@ import Pricing from '../../components/addCourses/steps/Pricing';
 import Media from '../../components/addCourses/steps/Media';
 import Seo from '../../components/addCourses/steps/Seo';
 import Finished from '../../components/addCourses/steps/Finshed';
-import StepFinder from '../../components/addCourses/StepFinder';
+import StepFinder from '../../components/StepFinder';
+
 
 
 const AddCourses = () => {

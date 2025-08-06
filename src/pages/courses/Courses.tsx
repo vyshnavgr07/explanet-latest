@@ -1,18 +1,119 @@
-import React from 'react'
-import Button from '../../components/ui/button/Button'
-import BasicTableOne from '../../components/tables/BasicTables/BasicTableOne'
-import { useNavigate } from 'react-router'
+import React from 'react';
+import Button from '../../components/ui/button/Button';
+import { useNavigate } from 'react-router';
+import DataTable from '../../components/tables/BasicTables/BasicTableOne';
 
-const Courses = () => {
-  const navigate=useNavigate()
-  return (
-    <div className='flex flex-col gap-4'>
-    <div className='w-full flex justify-end'>
-      <Button onClick={()=>navigate('/course/add')}>Add Courses</Button>
-    </div>
-        <BasicTableOne />
-  </div>
-  )
+interface Course {
+  id: number;
+  image: string;
+  title: string;
+  instructor: string;
+  status: string;
+  price: string;
 }
 
-export default Courses
+const Courses = () => {
+  const navigate = useNavigate();
+
+  const courses: Course[] = [
+    {
+      id: 1,
+      image: "/dd1.png",
+      title: "React for Beginners",
+      instructor: "John Doe",
+      status: "Active",
+      price: "$49",
+    },
+    {
+      id: 2,
+      image: "/dd1.png",
+      title: "Node.js Masterclass",
+      instructor: "Jane Smith",
+      status: "Draft",
+      price: "$59",
+    },
+    {
+      id: 3,
+      image: "/dd1.png",
+      title: "Advanced CSS",
+      instructor: "Chris Johnson",
+      status: "Archived",
+      price: "$39",
+    },
+    {
+      id: 4,
+      image: "/dd1.png",
+      title: "TypeScript Essentials",
+      instructor: "Emily Davis",
+      status: "Active",
+      price: "$45",
+    },
+    {
+      id: 5,
+      image: "/dd1.png",
+      title: "Fullstack Web Dev",
+      instructor: "Michael Lee",
+      status: "Active",
+      price: "$99",
+    },
+  ];
+
+  const columns = [
+    {
+      header: "Course",
+      accessor: (row: Course) => row.image,
+      isImage: true,
+    },
+    {
+      header: "Title",
+      accessor: "title",
+    },
+    {
+      header: "Instructor",
+      accessor: "instructor",
+    },
+    {
+      header: "Status",
+      accessor: "status",
+      isBadge: true,
+    },
+    {
+      header: "Price",
+      accessor: "price",
+    },
+    {
+      header: "Actions",
+      accessor: () => null,
+      actions: true,
+    },
+  ];
+
+  const handleView = (row: Course) => {
+    console.log("View clicked:", row);
+  };
+
+  const handleEdit = (row: Course) => {
+    console.log("Edit clicked:", row);
+  };
+
+  const handleDelete = (row: Course) => {
+    console.log("Delete clicked:", row);
+  };
+
+  return (
+    <div className='flex flex-col gap-4'>
+      <div className='w-full flex justify-end'>
+        <Button onClick={() => navigate('/course/add')}>Add Course</Button>
+      </div>
+      <DataTable 
+        data={courses}
+        columns={columns}
+        onView={handleView}
+        onEdit={handleEdit}
+        onDelete={handleDelete}
+      />
+    </div>
+  );
+};
+
+export default Courses;

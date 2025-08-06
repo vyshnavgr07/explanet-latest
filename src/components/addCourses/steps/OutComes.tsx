@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { MinusCircle } from 'lucide-react';
-import StepNavigation from '../StepNavigation';
-import Button from '../../ui/button/Button';
+import React, { useState } from "react";
+import { MinusCircle } from "lucide-react";
+import StepNavigation from "../../StepNavigation";
+import Button from "../../ui/button/Button";
 
 const OutComes = ({
   onNext,
@@ -11,12 +11,12 @@ const OutComes = ({
   defaultValues = {},
 }) => {
   const [outcomes, setOutcomes] = useState(
-    defaultValues.outcomes?.length ? defaultValues.outcomes : ['']
+    defaultValues.outcomes?.length ? defaultValues.outcomes : [""]
   );
   const [errors, setErrors] = useState({});
 
   const handleAdd = () => {
-    setOutcomes([...outcomes, '']);
+    setOutcomes([...outcomes, ""]);
   };
 
   const handleChange = (index, value) => {
@@ -31,8 +31,8 @@ const OutComes = ({
 
   const validate = () => {
     const newErrors = {};
-    if (outcomes.length === 0 || outcomes.some((o) => o.trim() === '')) {
-      newErrors.outcomes = 'Please fill out all outcome fields.';
+    if (outcomes.length === 0 || outcomes.some((o) => o.trim() === "")) {
+      newErrors.outcomes = "Please fill out all outcome fields.";
     }
     return newErrors;
   };
@@ -41,9 +41,9 @@ const OutComes = ({
     e.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
-     
+
     if (Object.keys(validationErrors).length === 0) {
-      console.log(outcomes,"out")
+      console.log(outcomes, "out");
       onNext({ outcomes });
     }
   };
@@ -51,7 +51,7 @@ const OutComes = ({
   return (
     <form onSubmit={handleSubmit} className="p-4">
       <h2 className="text-xl font-semibold mb-4 text-gray-800 text-center">
-      Specify details about what student will learn in this course
+        Specify details about what student will learn in this course
       </h2>
 
       <div className="w-full flex justify-center mb-6">
@@ -68,11 +68,13 @@ const OutComes = ({
             onChange={(e) => handleChange(index, e.target.value)}
             placeholder={`Outcome ${index + 1}`}
             className={`flex-1 px-4 py-2 border ${
-              errors.outcomes && outcome.trim() === '' ? 'border-red-500' : 'border-gray-300'
+              errors.outcomes && outcome.trim() === ""
+                ? "border-red-500"
+                : "border-gray-300"
             } rounded-lg shadow-sm focus:outline-none focus:ring-2 ${
-              errors.outcomes && outcome.trim() === ''
-                ? 'focus:ring-red-500'
-                : 'focus:ring-blue-500'
+              errors.outcomes && outcome.trim() === ""
+                ? "focus:ring-red-500"
+                : "focus:ring-blue-500"
             }`}
           />
           {outcomes.length > 1 && (

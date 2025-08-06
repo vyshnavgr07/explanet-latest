@@ -28,8 +28,10 @@ import Register from "./pages/Register";
 import Category from "./pages/courses/CategoryList";
 import AddCourses from "./pages/courses/AddCourses";
 import AddCategory from "./pages/courses/AddCategory";
-
-
+import Students from "./pages/students/Students";
+import LabsList from "./pages/labs/LabsList";
+import AddLabs from './pages/labs/AddLabs'
+import AddLab from "./pages/labs/AddLabs";
 export default function App() {
   return (
     <Router>
@@ -59,11 +61,16 @@ export default function App() {
           <Route path="list" element={<Category/>} />
           <Route path="add" element={<AddCategory/>} />
           </Route>
+          <Route path="/student" element={<Students/>} />
           <Route path="/course">
           <Route path="list" element={<CourseList />} />
           <Route path="add" element={<AddCourses/>} />
           </Route>
-       
+          
+          <Route path="/lab">
+          <Route path="list" element={<LabsList/>} />
+          <Route path="add" element={<AddLab/>} />
+          </Route>
           
           {/* Forms */}
           <Route path="/form-elements" element={<FormElements />} />

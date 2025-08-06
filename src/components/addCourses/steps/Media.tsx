@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import StepNavigation from '../StepNavigation';
-import Input from '../../form/input/InputField';
-import DropzoneComponent from '../../form/form-elements/DropZone';
+import React, { useState } from "react";
+import StepNavigation from "../../StepNavigation";
+import Input from "../../form/input/InputField";
+import DropzoneComponent from "../../form/form-elements/DropZone";
 
 const Media = ({
   onNext,
@@ -11,8 +11,8 @@ const Media = ({
   defaultValues = {},
 }) => {
   const [formData, setFormData] = useState({
-    courseOverview: defaultValues.courseOverview || '',
-    courseOverviewUrl: defaultValues.courseOverviewUrl || '',
+    courseOverview: defaultValues.courseOverview || "",
+    courseOverviewUrl: defaultValues.courseOverviewUrl || "",
   });
 
   const [mediaFile, setMediaFile] = useState(null);
@@ -26,10 +26,13 @@ const Media = ({
 
   const validate = () => {
     const newErrors = {};
-    if (!formData.courseOverview) newErrors.courseOverview = 'Course overview provider is required';
-    if (!formData.courseOverviewUrl) newErrors.courseOverviewUrl = 'Course overview URL is required';
-    if (!mediaFile) newErrors.mediaFile = 'Please upload a course preview image';
-    if (!courseBanner) newErrors.courseBanner = 'Please upload a course banner';
+    if (!formData.courseOverview)
+      newErrors.courseOverview = "Course overview provider is required";
+    if (!formData.courseOverviewUrl)
+      newErrors.courseOverviewUrl = "Course overview URL is required";
+    if (!mediaFile)
+      newErrors.mediaFile = "Please upload a course preview image";
+    if (!courseBanner) newErrors.courseBanner = "Please upload a course banner";
     return newErrors;
   };
 
@@ -38,7 +41,7 @@ const Media = ({
     const validationErrors = validate();
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length === 0) {
-      console.log('Media Form Data:', {
+      console.log("Media Form Data:", {
         ...formData,
         mediaFile,
         courseBanner,
@@ -59,9 +62,12 @@ const Media = ({
     >
       {/* Course Overview */}
       <div className="space-y-4">
-        <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">🎓 Course Overview</h2>
+        <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">
+          🎓 Course Overview
+        </h2>
         <p className="text-sm text-gray-600 dark:text-gray-400">
-          Specify the source and link for your course introduction video or page.
+          Specify the source and link for your course introduction video or
+          page.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -89,9 +95,12 @@ const Media = ({
 
       {/* Course Media Uploads */}
       <div className="space-y-4">
-        <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">🖼️ Course Media Uploads</h2>
+        <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">
+          🖼️ Course Media Uploads
+        </h2>
         <p className="text-sm text-gray-600 dark:text-gray-400">
-          Upload the preview and banner images to represent your course visually.
+          Upload the preview and banner images to represent your course
+          visually.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -99,20 +108,20 @@ const Media = ({
             <label className="block mb-2 font-medium text-gray-800 dark:text-gray-200">
               Course Preview Image
             </label>
-            <DropzoneComponent
-              onFileSelect={(file) => setMediaFile(file)}
-            />
-            {errors.mediaFile && <p className="text-red-500 text-sm mt-2">{errors.mediaFile}</p>}
+            <DropzoneComponent onFileSelect={(file) => setMediaFile(file)} />
+            {errors.mediaFile && (
+              <p className="text-red-500 text-sm mt-2">{errors.mediaFile}</p>
+            )}
           </div>
 
           <div>
             <label className="block mb-2 font-medium text-gray-800 dark:text-gray-200">
               Course Banner Image
             </label>
-            <DropzoneComponent
-              onFileSelect={(file) => setCourseBanner(file)}
-            />
-            {errors.courseBanner && <p className="text-red-500 text-sm mt-2">{errors.courseBanner}</p>}
+            <DropzoneComponent onFileSelect={(file) => setCourseBanner(file)} />
+            {errors.courseBanner && (
+              <p className="text-red-500 text-sm mt-2">{errors.courseBanner}</p>
+            )}
           </div>
         </div>
       </div>

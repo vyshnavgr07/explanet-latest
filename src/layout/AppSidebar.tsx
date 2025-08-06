@@ -17,7 +17,7 @@ import {
 } from "../icons";
 import { useSidebar } from "../context/SidebarContext";
 import SidebarWidget from "./SidebarWidget";
-import { Book } from "lucide-react";
+import { Beaker, Book } from "lucide-react";
 
 type NavItem = {
   name: string;
@@ -43,6 +43,21 @@ const navItems: NavItem[] = [
     ],
    
   },
+  {
+    icon:  <Beaker/>,
+    name: "Lab",
+    subItems: [
+      { name: "Labs", path: "/lab/list", pro: false },
+      // { name: "Courses", path: "/course/list", pro: false }
+    ],
+   
+  },
+  {
+    icon: <GridIcon />,
+    name: "Students",
+    path: "/student"
+   
+  },
   // {
   //   icon: <CalenderIcon />,
   //   name: "Calendar",
@@ -53,24 +68,24 @@ const navItems: NavItem[] = [
     name: "User Profile",
     path: "/profile",
   },
-  // {
-  //   name: "Forms",
-  //   icon: <ListIcon />,
-  //   subItems: [{ name: "Form Elements", path: "/form-elements", pro: false }],
-  // },
-  // {
-  //   name: "Tables",
-  //   icon: <TableIcon />,
-  //   subItems: [{ name: "Basic Tables", path: "/basic-tables", pro: false }],
-  // },
-  // {
-  //   name: "Pages",
-  //   icon: <PageIcon />,
-  //   subItems: [
-  //     { name: "Blank Page", path: "/blank", pro: false },
-  //     { name: "404 Error", path: "/error-404", pro: false },
-  //   ],
-  // },
+  {
+    name: "Forms",
+    icon: <ListIcon />,
+    subItems: [{ name: "Form Elements", path: "/form-elements", pro: false }],
+  },
+  {
+    name: "Tables",
+    icon: <TableIcon />,
+    subItems: [{ name: "Basic Tables", path: "/basic-tables", pro: false }],
+  },
+  {
+    name: "Pages",
+    icon: <PageIcon />,
+    subItems: [
+      { name: "Blank Page", path: "/blank", pro: false },
+      { name: "404 Error", path: "/error-404", pro: false },
+    ],
+  },
 ];
 
 const othersItems: NavItem[] = [

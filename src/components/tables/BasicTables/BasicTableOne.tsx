@@ -1,217 +1,149 @@
+import React, { useState } from "react";
 import {
   Table,
-  TableBody,
-  TableCell,
   TableHeader,
+  TableBody,
   TableRow,
+  TableCell,
 } from "../../ui/table";
-
 import Badge from "../../ui/badge/Badge";
+import { FiMoreVertical } from "react-icons/fi";
 
-interface Order {
-  id: number;
-  user: {
-    image: string;
-    name: string;
-    role: string;
-  };
-  projectName: string;
-  team: {
-    images: string[];
-  };
-  status: string;
-  budget: string;
+type AccessorFn<T> = (row: T) => React.ReactNode;
+
+interface Column<T> {
+  header: string;
+  accessor: keyof T | AccessorFn<T>;
+  isImage?: boolean;
+  isBadge?: boolean;
+  actions?: boolean;
 }
 
-// Define the table data using the interface
-const tableData: Order[] = [
-  {
-    id: 1,
-    user: {
-      image: "/images/user/user-17.jpg",
-      name: "Lindsey Curtis",
-      role: "Web Designer",
-    },
-    projectName: "Agency Website",
-    team: {
-      images: [
-        "/images/user/user-22.jpg",
-        "/images/user/user-23.jpg",
-        "/images/user/user-24.jpg",
-      ],
-    },
-    budget: "3.9K",
-    status: "Active",
-  },
-  {
-    id: 2,
-    user: {
-      image: "/images/user/user-18.jpg",
-      name: "Kaiya George",
-      role: "Project Manager",
-    },
-    projectName: "Technology",
-    team: {
-      images: ["/images/user/user-25.jpg", "/images/user/user-26.jpg"],
-    },
-    budget: "24.9K",
-    status: "Pending",
-  },
-  {
-    id: 3,
-    user: {
-      image: "/images/user/user-17.jpg",
-      name: "Zain Geidt",
-      role: "Content Writing",
-    },
-    projectName: "Blog Writing",
-    team: {
-      images: ["/images/user/user-27.jpg"],
-    },
-    budget: "12.7K",
-    status: "Active",
-  },
-  {
-    id: 4,
-    user: {
-      image: "/images/user/user-20.jpg",
-      name: "Abram Schleifer",
-      role: "Digital Marketer",
-    },
-    projectName: "Social Media",
-    team: {
-      images: [
-        "/images/user/user-28.jpg",
-        "/images/user/user-29.jpg",
-        "/images/user/user-30.jpg",
-      ],
-    },
-    budget: "2.8K",
-    status: "Cancel",
-  },
-  {
-    id: 5,
-    user: {
-      image: "/images/user/user-21.jpg",
-      name: "Carla George",
-      role: "Front-end Developer",
-    },
-    projectName: "Website",
-    team: {
-      images: [
-        "/images/user/user-31.jpg",
-        "/images/user/user-32.jpg",
-        "/images/user/user-33.jpg",
-      ],
-    },
-    budget: "4.5K",
-    status: "Active",
-  },
-];
+interface DataTableProps<T> {
+  data: T[];
+  columns: Column<T>[];
+  onEdit?: (row: T) => void;
+  onDelete?: (row: T) => void;
+  onView?: (row: T) => void;
+}
 
-export default function BasicTableOne() {
+function DataTable<T extends { id: number | string }>({
+  data,
+  columns,
+  onEdit,
+  onDelete,
+  onView,
+}: DataTableProps<T>) {
+  const [openActionId, setOpenActionId] = useState<number | string | null>(null);
+
   return (
-    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-white/[0.05] dark:bg-white/[0.03]">
+    <div className="w-full h-full rounded-xl border border-gray-200 bg-white dark:border-white/[0.05] dark:bg-white/[0.03]">
       <div className="max-w-full overflow-x-auto">
         <Table>
-          {/* Table Header */}
           <TableHeader className="border-b border-gray-100 dark:border-white/[0.05]">
             <TableRow>
-              <TableCell
-                isHeader
-                className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400"
-              >
-                User
-              </TableCell>
-              <TableCell
-                isHeader
-                className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400"
-              >
-                Project Name
-              </TableCell>
-              <TableCell
-                isHeader
-                className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400"
-              >
-                Team
-              </TableCell>
-              <TableCell
-                isHeader
-                className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400"
-              >
-                Status
-              </TableCell>
-              <TableCell
-                isHeader
-                className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400"
-              >
-                Budget
-              </TableCell>
+              {columns.map((col, i) => (
+                <TableCell
+                  key={i}
+                  isHeader
+                  className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400"
+                >
+                  {col.header}
+                </TableCell>
+              ))}
             </TableRow>
           </TableHeader>
 
-          {/* Table Body */}
           <TableBody className="divide-y divide-gray-100 dark:divide-white/[0.05]">
-            {tableData.map((order) => (
-              <TableRow key={order.id}>
-                <TableCell className="px-5 py-4 sm:px-6 text-start">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 overflow-hidden rounded-full">
-                      <img
-                        width={40}
-                        height={40}
-                        src={order.user.image}
-                        alt={order.user.name}
-                      />
-                    </div>
-                    <div>
-                      <span className="block font-medium text-gray-800 text-theme-sm dark:text-white/90">
-                        {order.user.name}
-                      </span>
-                      <span className="block text-gray-500 text-theme-xs dark:text-gray-400">
-                        {order.user.role}
-                      </span>
-                    </div>
-                  </div>
-                </TableCell>
-                <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
-                  {order.projectName}
-                </TableCell>
-                <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
-                  <div className="flex -space-x-2">
-                    {order.team.images.map((teamImage, index) => (
-                      <div
-                        key={index}
-                        className="w-6 h-6 overflow-hidden border-2 border-white rounded-full dark:border-gray-900"
-                      >
-                        <img
-                          width={24}
-                          height={24}
-                          src={teamImage}
-                          alt={`Team member ${index + 1}`}
-                          className="w-full size-6"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </TableCell>
-                <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
-                  <Badge
-                    size="sm"
-                    color={
-                      order.status === "Active"
-                        ? "success"
-                        : order.status === "Pending"
-                        ? "warning"
-                        : "error"
-                    }
-                  >
-                    {order.status}
-                  </Badge>
-                </TableCell>
-                <TableCell className="px-4 py-3 text-gray-500 text-theme-sm dark:text-gray-400">
-                  {order.budget}
-                </TableCell>
+            {data.map((row) => (
+              <TableRow key={row.id}>
+                {columns.map((col, i) => {
+                  const value =
+                    typeof col.accessor === "function"
+                      ? col.accessor(row)
+                      : (row as any)[col.accessor];
+
+                  if (col.isImage) {
+                    return (
+                      <TableCell key={i} className="px-5 py-4 text-start">
+                        <div className="w-10 h-10 overflow-hidden rounded-full">
+                          <img
+                            src={value}
+                            alt="img"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      </TableCell>
+                    );
+                  }
+
+                  if (col.actions) {
+                    return (
+                      <TableCell key={i} className="px-4 py-3 text-start relative">
+                        <button
+                          onClick={() =>
+                            setOpenActionId((prev) => (prev === row.id ? null : row.id))
+                          }
+                          className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
+                        >
+                          <FiMoreVertical className="w-5 h-5 text-gray-500" />
+                        </button>
+
+                        {openActionId === row.id && (
+                          <div className="absolute z-10 mt-2 right-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md shadow-md w-32">
+                            <ul className="text-sm text-gray-700 dark:text-gray-200">
+                              {onView && (
+                                <li>
+                                  <button
+                                    onClick={() => {
+                                      onView(row);
+                                      setOpenActionId(null);
+                                    }}
+                                    className="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700"
+                                  >
+                                    View
+                                  </button>
+                                </li>
+                              )}
+                              {onEdit && (
+                                <li>
+                                  <button
+                                    onClick={() => {
+                                      onEdit(row);
+                                      setOpenActionId(null);
+                                    }}
+                                    className="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700"
+                                  >
+                                    Edit
+                                  </button>
+                                </li>
+                              )}
+                              {onDelete && (
+                                <li>
+                                  <button
+                                    onClick={() => {
+                                      onDelete(row);
+                                      setOpenActionId(null);
+                                    }}
+                                    className="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 text-red-500"
+                                  >
+                                    Delete
+                                  </button>
+                                </li>
+                              )}
+                            </ul>
+                          </div>
+                        )}
+                      </TableCell>
+                    );
+                  }
+
+                  return (
+                    <TableCell key={i} className="px-4 py-3 text-start">
+                      {value}
+                    </TableCell>
+                  );
+                })}
               </TableRow>
             ))}
           </TableBody>
@@ -220,3 +152,5 @@ export default function BasicTableOne() {
     </div>
   );
 }
+
+export default DataTable;
