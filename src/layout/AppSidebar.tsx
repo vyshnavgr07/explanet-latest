@@ -335,9 +335,9 @@ const AppSidebar: React.FC = () => {
             <>
               <img
                 className="dark:hidden"
-                src="/images/logo/logo.svg"
+                src="/logo.png"
                 alt="Logo"
-                width={150}
+                width={50}
                 height={40}
               />
               <img

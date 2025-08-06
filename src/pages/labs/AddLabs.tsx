@@ -3,6 +3,10 @@ import React, { useState } from 'react';
 import Finished from '../../components/addCourses/steps/Finshed';
 import StepFinder from '../../components/StepFinder';
 import Basics from '../../components/addLab/steps/Basics';
+import Facilities from '../../components/addLab/steps/Facilities';
+import Prices from '../../components/addLab/steps/Prices';
+import Media from '../../components/addLab/steps/Media';
+
 
 
 const AddLab = () => {
@@ -43,33 +47,33 @@ const AddLab = () => {
             onNext={handleNext}
           />
         );
-      // case 1:
-      //   return (
-      //     <Facilities
-      //       currentStep={currentStep}
-      //       totalSteps={steps.length}
-      //       onPrevious={handlePrevious}
-      //       onNext={handleNext}
-      //     />
-      //   );
-      // case 2:
-      //   return (
-      //     <Pricing
-      //       currentStep={currentStep}
-      //       totalSteps={steps.length}
-      //       onPrevious={handlePrevious}
-      //       onNext={handleNext}
-      //     />
-      //   );
-      // case 3:
-      //   return (
-      //     <Media
-      //       currentStep={currentStep}
-      //       totalSteps={steps.length}
-      //       onPrevious={handlePrevious}
-      //       onNext={handleNext}
-      //     />
-      //   );
+      case 1:
+        return (
+          <Facilities
+            currentStep={currentStep}
+            totalSteps={steps.length}
+            onPrevious={handlePrevious}
+            onNext={handleNext}
+          />
+        );
+      case 2:
+        return (
+          <Prices
+            currentStep={currentStep}
+            totalSteps={steps.length}
+            onPrevious={handlePrevious}
+            onNext={handleNext}
+          />
+        );
+      case 3:
+        return (
+          <Media
+            currentStep={currentStep}
+            totalSteps={steps.length}
+            onPrevious={handlePrevious}
+            onNext={handleNext}
+          />
+        );
       case 4:
         return (
           <Finished

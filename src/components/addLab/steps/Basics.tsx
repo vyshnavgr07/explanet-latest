@@ -3,8 +3,16 @@ import Input from '../../form/input/InputField';
 import TextArea from '../../form/input/TextArea';
 import MultiSelect from '../../form/MultiSelect'; 
 import Select from '../../form/Select';
+import StepNavigation from '../../StepNavigation';
 
-const Basics = () => {
+const Basics = ({
+  onNext,
+  onPrevious,
+  currentStep,
+  totalSteps,
+  defaultValues = {},
+}
+) => {
   const [formData, setFormData] = useState({
     name: '',
     title: '',
@@ -34,6 +42,7 @@ const Basics = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     console.log('Form Submitted:', formData);
+    onNext()
   };
 
   const categoryOptions = [
@@ -101,13 +110,14 @@ const Basics = () => {
         onChange={handleChange}
         placeholder="Select lab type"
       />
-
-      <button
-        type="submit"
-        className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition"
-      >
-        Submit
-      </button>
+      <div className="mt-8">
+        <StepNavigation
+          currentStep={currentStep}
+          totalSteps={totalSteps}
+          onPrevious={onPrevious}
+          onNext={handleSubmit}
+        />
+      </div>
     </form>
   );
 };

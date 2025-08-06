@@ -1,21 +1,21 @@
-import ComponentCard from "../../common/ComponentCard";
 import FileInput from "../input/FileInput";
-import Label from "../Label";
 
-export default function FileInputExample() {
+interface FileInputExampleProps {
+  onFileSelect: (file: File) => void;
+}
+
+export default function FileInputExample({ onFileSelect }: FileInputExampleProps) {
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
       console.log("Selected file:", file.name);
+      onFileSelect(file); // Pass to parent
     }
   };
 
   return (
-    <ComponentCard title="File Input">
-      <div>
-        <Label>Upload file</Label>
-        <FileInput onChange={handleFileChange} className="custom-class" />
-      </div>
-    </ComponentCard>
+    <div>
+      <FileInput onChange={handleFileChange} className="custom-class" />
+    </div>
   );
 }
