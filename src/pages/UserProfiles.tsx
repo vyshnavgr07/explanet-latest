@@ -17,9 +17,51 @@ export default function UserProfiles() {
           Profile
         </h3>
         <div className="space-y-6">
-          <UserMetaCard />
-          <UserInfoCard />
-          <UserAddressCard />
+        <UserMetaCard
+  firstName="Musharof"
+  lastName="Chowdhury"
+  email="randomuser@pimjo.com"
+  phone="+09 363 398 46"
+  bio="Team Manager"
+  role="Team Manager"
+  location="Arizona, United States"
+  image="/images/user/owner.jpg"
+  socialLinks={{
+    facebook: "https://www.facebook.com/PimjoHQ",
+    twitter: "https://x.com/PimjoHQ",
+    linkedin: "https://www.linkedin.com/company/pimjo",
+    instagram: "https://instagram.com/PimjoHQ",
+  }}
+  onSave={(data) => console.log("Updated User Data:", data)}
+/>
+
+<UserInfoCard
+  user={{
+    firstName: "Musharof",
+    lastName: "Chowdhury",
+    email: "randomuser@pimjo.com",
+    phone: "+09 363 398 46",
+    bio: "Team Manager",
+    social: {
+      facebook: "https://www.facebook.com/PimjoHQ",
+      x: "https://x.com/PimjoHQ",
+      linkedin: "https://www.linkedin.com/company/pimjo",
+      instagram: "https://instagram.com/PimjoHQ",
+    },
+  }}
+  onSave={(updatedUser) => console.log("Updated user:", updatedUser)}
+/>
+
+<UserAddressCard
+  address={{
+    country: "United States",
+    cityState: "Phoenix, Arizona, United States",
+    postalCode: "ERT 2489",
+    taxId: "AS4568384",
+  }}
+  onSave={(updatedAddress) => console.log("Updated address:", updatedAddress)}
+/>
+
         </div>
       </div>
     </>

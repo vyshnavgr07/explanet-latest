@@ -1,7 +1,8 @@
 import React from 'react'
-import Table from '../../components/tables/Table/Table';
-import Button from '../../components/ui/button/Button';
+import Table from '../../../components/tables/Table/Table';
+import Button from '../../../components/ui/button/Button';
 import { useNavigate } from 'react-router';
+import { BoxCubeIcon } from '../../../icons';
 
 
 
@@ -47,10 +48,17 @@ const Category = () => {
     },
   ];
   return (
-    <div className='flex flex-col gap-4 '>
-          <div className='w-full flex justify-end'>
-      <Button  onClick={()=>navigate('/category/add')}  >Add Category</Button>
-    </div>
+    <div className="p-4 flex flex-col gap-4">
+      <div className="w-full flex justify-end"> 
+      <Button
+      onClick={()=>navigate('/category/add')}
+              size="md"
+              variant="primary"
+              endIcon={<BoxCubeIcon className="size-5" />}
+            >
+             Add Category
+            </Button>
+      </div>
       <Table columns={columns} data={data} />
     </div>
   )

@@ -1,22 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
-import Finished from '../../components/addCourses/steps/Finshed';
-import StepFinder from '../../components/StepFinder';
-import Basics from '../../components/addLab/steps/Basics';
-import Facilities from '../../components/addLab/steps/Facilities';
-import Prices from '../../components/addLab/steps/Prices';
-import Media from '../../components/addLab/steps/Media';
-
-
+import Finished from "../../../components/addCourses/steps/Finshed";
+import StepFinder from "../../../components/StepFinder";
+import Basics from "../../../components/addLab/steps/Basics";
+import Facilities from "../../../components/addLab/steps/Facilities";
+import Prices from "../../../components/addLab/steps/Prices";
+import Media from "../../../components/addLab/steps/Media";
 
 const AddLab = () => {
-  const steps = [
-    "Basics",
-    "Facilities",
-    "Pricing",
-    "Media",
-    "Finish"
-  ];
+  const steps = ["Basics", "Facilities", "Pricing", "Media", "Finish"];
 
   const [currentStep, setCurrentStep] = useState(0);
 

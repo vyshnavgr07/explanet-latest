@@ -1,7 +1,8 @@
 import React from 'react';
-import Button from '../../components/ui/button/Button';
+import Button from '../../../components/ui/button/Button';
 import { useNavigate } from 'react-router';
-import DataTable from '../../components/tables/BasicTables/BasicTableOne';
+import DataTable from '../../../components/tables/BasicTables/BasicTableOne';
+import { Book } from 'lucide-react';
 
 interface Course {
   id: number;
@@ -101,9 +102,16 @@ const Courses = () => {
   };
 
   return (
-    <div className='flex flex-col gap-4'>
-      <div className='w-full flex justify-end'>
-        <Button onClick={() => navigate('/course/add')}>Add Course</Button>
+      <div className="p-4 flex flex-col gap-4">
+      <div className="w-full flex justify-end"> 
+      <Button
+          onClick={() => navigate('/course/add')}
+              size="md"
+              variant="primary"
+              endIcon={<Book className="size-5" />}
+            >
+             Add Courses
+            </Button>
       </div>
       <DataTable 
         data={courses}

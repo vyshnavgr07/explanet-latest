@@ -1,8 +1,9 @@
 import React, { useState } from 'react'
-import Input from '../../components/form/input/InputField'
-import Select from '../../components/form/Select'
-import DropzoneComponent from '../../components/form/form-elements/DropZone'
-import Button from '../../components/ui/button/Button'
+import Input from '../../../components/form/input/InputField'
+import Select from '../../../components/form/Select'
+import DropzoneComponent from '../../../components/form/form-elements/DropZone'
+import Button from '../../../components/ui/button/Button'
+
 
 const AddCategory = () => {
   const [formData, setFormData] = useState({

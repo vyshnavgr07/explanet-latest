@@ -8,6 +8,7 @@ import CoursesSection from "./CoursesSection";
 import PartnersCarousel from "./PartnersCarousel";
 import CourseCardCarousel from "./CourseCardCarousel";
 import FeedbackSection from "./FeedBack";
+import StudentBanner from "./StudentBanner";
 
 const Landing2 = () => {
   // Stats data to be displayed in cards
@@ -75,6 +76,10 @@ const Landing2 = () => {
       <div className="min-h-screen bg-gray-50">
         <CoursesSection />
       </div>
+<div className="w-full px-16 ">
+<StudentBanner />
+</div>
+ 
 
 
       <div className="min-h-screen bg-gray-50">
@@ -109,6 +114,11 @@ const Landing2 = () => {
           </div>
         </section>
       </div>
+
+
+
+
+
 
       {/* Full-width banner with centered heading */}
       <div className="w-full ">

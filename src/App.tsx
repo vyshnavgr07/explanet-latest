@@ -22,16 +22,22 @@ import Home from "./pages/Dashboard/Home";
 import Landing from "./components/landing";
 import CourseLayout from "./layout/CourseLayout";
 import Courses from "./pages/Courses";
-import CourseList from "./pages/courses/Courses";
+import CourseList from './pages/superAdmin/courses/Courses'
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import Category from "./pages/courses/CategoryList";
-import AddCourses from "./pages/courses/AddCourses";
-import AddCategory from "./pages/courses/AddCategory";
-import Students from "./pages/students/Students";
-import LabsList from "./pages/labs/LabsList";
-import AddLabs from './pages/labs/AddLabs'
-import AddLab from "./pages/labs/AddLabs";
+
+import LabsList from "./pages/superAdmin/labs/LabsList";
+import AddLabs from "./pages/superAdmin/labs/AddLabs";
+import AddLab from "./pages/superAdmin/labs/AddLabs";
+import Category from "./pages/superAdmin/courses/CategoryList";
+import AddCategory from "./pages/superAdmin/courses/AddCategory";
+import Students from "./pages/superAdmin/students/Students";
+import AddCourses from "./pages/superAdmin/courses/AddCourses";
+import StudenProfile from "./pages/superAdmin/students/StudenProfile";
+import ForgotPassword from "./pages/ForgotPassword";
+import FacultiList from "./pages/superAdmin/faculty/FacultiList";
+import AddFaculties from "./pages/superAdmin/faculty/AddFaculties";
+import FacultyDetail from "./pages/superAdmin/faculty/FacultyDetailPage";
 export default function App() {
   return (
     <Router>
@@ -42,10 +48,9 @@ export default function App() {
 
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-
-
+        <Route path="/reset-password" element={<ForgotPassword/>} />
         <Route element={<MainLayout />}>
-          <Route path="/" element={<Landing/>} />
+          <Route path="/" element={<Landing />} />
           <Route element={<CourseLayout />}>
             <Route path="/courses" element={<Courses />} />
           </Route>
@@ -58,20 +63,31 @@ export default function App() {
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/blank" element={<Blank />} />
           <Route path="/category">
-          <Route path="list" element={<Category/>} />
-          <Route path="add" element={<AddCategory/>} />
+            <Route path="list" element={<Category />} />
+            <Route path="add" element={<AddCategory />} />
           </Route>
-          <Route path="/student" element={<Students/>} />
+          <Route path="/student">
+          <Route path="list" element={<Students />} />
+          <Route path=":id" element={<StudenProfile/>} />
+          </Route>
+         
           <Route path="/course">
-          <Route path="list" element={<CourseList />} />
-          <Route path="add" element={<AddCourses/>} />
+            <Route path="list" element={<CourseList/>} />
+            <Route path="add" element={<AddCourses />} />
           </Route>
-          
+
           <Route path="/lab">
-          <Route path="list" element={<LabsList/>} />
-          <Route path="add" element={<AddLab/>} />
+            <Route path="list" element={<LabsList />} />
+            <Route path="add" element={<AddLab />} />
           </Route>
-          
+
+
+          <Route path="/faculty">
+            <Route path="list" element={<FacultiList/>} />
+            <Route path="add" element={<AddFaculties/>} />
+            <Route path=":id" element={<FacultyDetail/>} />
+          </Route>
+
           {/* Forms */}
           <Route path="/form-elements" element={<FormElements />} />
 

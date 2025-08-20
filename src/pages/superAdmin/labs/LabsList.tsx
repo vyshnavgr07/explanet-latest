@@ -1,11 +1,11 @@
-import React from 'react';
+import React from "react";
 
-import { FlaskConical, Clock, CalendarCheck } from 'lucide-react';
+import { FlaskConical, Clock, CalendarCheck, Beaker } from "lucide-react";
 
-import DataTable from '../../components/tables/BasicTables/BasicTableOne';
-import StatCard from '../../components/landing/ StatCard';
-import Button from '../../components/ui/button/Button';
-import { useNavigate } from 'react-router';
+import DataTable from "../../../components/tables/BasicTables/BasicTableOne";
+import StatCard from "../../../components/landing/ StatCard";
+import Button from "../../../components/ui/button/Button";
+import { useNavigate } from "react-router";
 
 const statsData = [
   {
@@ -116,11 +116,18 @@ const handleDelete = (row: Lab) => {
 };
 
 const LabsList = () => {
-  const navigate=useNavigate()
+  const navigate = useNavigate();
   return (
-    <div >
-      <div className='w-full flex justify-end pb-4'>
-      <Button  onClick={()=>navigate('/lab/add')}  >Add Category</Button>
+    <div className="p-4 flex flex-col gap-4">
+    <div className="w-full flex justify-end"> 
+    <Button
+ onClick={() => navigate("/lab/add")}
+            size="md"
+            variant="primary"
+            endIcon={<Beaker className="size-5" />}
+          >
+           Add Lab
+          </Button>
     </div>
       <div className="flex flex-wrap gap-6 justify-evenly">
         {statsData.map((stat, index) => (
@@ -136,7 +143,7 @@ const LabsList = () => {
       </div>
       <div className="p-4">
         <DataTable
-          data={labs} 
+          data={labs}
           columns={columns}
           onView={handleView}
           onEdit={handleEdit}

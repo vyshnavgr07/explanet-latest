@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import Basic from '../../components/addCourses/steps/Basic';
-import Links from '../../components/addCourses/steps/Links';
-import Requirements from '../../components/addCourses/steps/Requirements';
-import OutComes from '../../components/addCourses/steps/OutComes';
-import Pricing from '../../components/addCourses/steps/Pricing';
-import Media from '../../components/addCourses/steps/Media';
-import Seo from '../../components/addCourses/steps/Seo';
-import Finished from '../../components/addCourses/steps/Finshed';
-import StepFinder from '../../components/StepFinder';
+import Basic from '../../../components/addCourses/steps/Basic';
+import Links from '../../../components/addCourses/steps/Links';
+import Requirements from '../../../components/addCourses/steps/Requirements';
+import OutComes from '../../../components/addCourses/steps/OutComes';
+import Pricing from '../../../components/addCourses/steps/Pricing';
+import Media from '../../../components/addCourses/steps/Media';
+import Seo from '../../../components/addCourses/steps/Seo';
+import Finished from '../../../components/addCourses/steps/Finshed';
+import StepFinder from '../../../components/StepFinder';
 
 
 
